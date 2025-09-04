@@ -1,0 +1,54 @@
+app/
+├── api/                        # Routers / endpoints
+│   ├── deps.py                 # Shared dependencies (e.g., get_session)
+│   ├── v1/                     # Versioned API
+│   │   ├── __init__.py
+│   │   ├── users.py            # /users endpoints
+│   │   ├── auth.py             # /auth endpoints (login, refresh, etc.)
+│   │   ├── projects.py
+│   │   ├── tasks.py
+│   │   └── files.py
+│   └── __init__.py
+│
+├── core/                       # Core configs/utilities
+│   ├── __init__.py
+│   ├── config.py               # Settings (pydantic BaseSettings)
+│   ├── enums.py                # Role, status enums, etc.
+│   ├── security.py             # Password hashing, JWT utils
+│   └── logging.py              # Loguru / structlog setup
+│
+├── db/                         # Database layer
+│   ├── __init__.py
+│   ├── base.py                 # Base metadata, SQLModel registry
+│   ├── session.py              # Engine + session creation
+│   └── migrations/             # Alembic migrations live here
+│
+├── models/                     # SQLModel ORM models
+│   ├── __init__.py
+│   ├── mixins.py               # UUIDPrimaryKeyMixin, TimestampMixin, etc.
+│   ├── user.py                 # User model & schemas
+│   ├── project.py
+│   ├── task.py
+│   └── file.py
+│
+├── repositories/               # DB access logic
+│   ├── __init__.py
+│   ├── users.py                # UserRepository
+│   ├── projects.py
+│   └── tasks.py
+│
+├── services/                   # Business logic (uses repositories)
+│   ├── __init__.py
+│   ├── auth_service.py         # Login, refresh, password reset
+│   ├── user_service.py
+│   ├── project_service.py
+│   └── task_service.py
+│
+├── tests/                      # Unit + integration tests
+│   ├── __init__.py
+│   ├── test_users.py
+│   ├── test_auth.py
+│   └── test_projects.py
+│
+├── main.py                     # FastAPI app instance + router includes
+└── worker.py                   # Celery worker entrypoint 
